@@ -1,0 +1,26 @@
+[package]
+name = "planfile-semantic"
+version = "0.1.0"
+edition = "2021"
+authors = ["Tom Sapletta <tom@sapletta.com>"]
+description = "Ultra-fast text similarity, n-grams, Jaccard and duplicate detection for planfile"
+license = "Apache-2.0"
+
+[lib]
+name = "planfile_semantic_rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["abi3-py310", "extension-module"] }
+rayon = "1.10"
+ahash = "0.8"
+regex = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
